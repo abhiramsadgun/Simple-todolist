@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            todo List
+        </title>
+        <meta charset="UTF-8">
+        <link href="todo.css" rel="stylesheet">
+        <meta name="viewport">
+    </head>
+    <body>
+        <h1>Todo List</h1>
+        <input type="text">
+        <button id="btn">
+            add task
+        </button>
+        <ul>
+        </ul>
+        <script>
+            btn=document.getElementById("btn");
+            inp=document.querySelector("input");
+            ul=document.querySelector("ul");
+            btn.addEventListener("click",function()
+        {
+           let item=document.createElement("li");
+           item.innerText=inp.value;
+           let deli=document.createElement("button");
+           deli.innerText="delete";
+           deli.classList.add("btn");
+           deli.addEventListener("click",function()
+        {
+         deli.parentElement.remove() 
+        });
+        item.appendChild(deli);
+           ul.appendChild(item);
+         inp.value="";
+        });
+        </script>
+    </body>
+</html>
